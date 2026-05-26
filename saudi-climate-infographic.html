@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التوقعات المناخية للمملكة العربية السعودية - أبريل / مايو / يونيو 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand:   #F5E6C8;
+    --dune:   #D4A853;
+    --amber:  #E8821A;
+    --heat:   #D94F2B;
+    --sky:    #1A6FA8;
+    --deep:   #0D2E4A;
+    --rain:   #3FA8D6;
+    --cool:   #6DC5E8;
+    --green:  #4A9E6F;
+    --text:   #1A1208;
+    --muted:  #6B5533;
+  }
+
+  body {
+    font-family: 'Tajawal', 'Cairo', sans-serif;
+    background: #F0E0B6;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(160deg, var(--deep) 0%, #0a3a5c 40%, #1a5f8a 70%, var(--sky) 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 3rem 2rem 4rem;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 110%, rgba(213,168,83,0.25) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  /* sun glow */
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(232,130,26,0.4) 0%, rgba(213,79,43,0.15) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:.7;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.1)} }
+
+  .ncm-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 2rem;
+    padding: .35rem 1rem;
+    color: rgba(255,255,255,.8);
+    font-size: .8rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    letter-spacing: .03em;
+    position: relative;
+    z-index: 1;
+  }
+  .ncm-badge::before { content: '🌤'; font-size: 1rem; }
+
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 3rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 20px rgba(0,0,0,.4);
+  }
+  .hero h1 span { color: var(--dune); }
+
+  .hero-sub {
+    margin-top: .8rem;
+    color: rgba(255,255,255,.7);
+    font-size: 1.05rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .months-strip {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.8rem;
+    position: relative;
+    z-index: 1;
+  }
+  .month-chip {
+    background: rgba(255,255,255,.15);
+    border: 2px solid rgba(255,255,255,.35);
+    color: #fff;
+    font-weight: 700;
+    font-size: .95rem;
+    padding: .45rem 1.2rem;
+    border-radius: 3rem;
+    backdrop-filter: blur(8px);
+    transition: all .3s;
+  }
+  .month-chip:hover { background: rgba(255,255,255,.3); transform: translateY(-2px); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .section { padding: 2.5rem 0; }
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--deep);
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: .6rem;
+    border-bottom: 3px solid var(--dune);
+  }
+
+  /* ── SUMMARY CARDS ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 1.2rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    border: 1px solid rgba(0,0,0,.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    animation: fadeUp .6s ease both;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .card:nth-child(2){animation-delay:.1s} .card:nth-child(3){animation-delay:.2s} .card:nth-child(4){animation-delay:.3s}
+
+  .card-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    border-radius: 0 1.2rem 0 100%;
+    opacity: .12;
+  }
+  .card-icon { font-size: 2.4rem; margin-bottom: .6rem; }
+  .card-label { font-size: .8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+  .card-value { font-size: 2rem; font-weight: 900; line-height: 1.1; margin: .3rem 0; }
+  .card-desc { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── MONTHLY SECTION ── */
+  .month-tabs { display: flex; gap: .6rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab { padding: .5rem 1.2rem; border-radius: 2rem; border: 2px solid var(--dune); background: transparent; color: var(--deep); font-family: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; transition: all .3s; }
+  .tab.active, .tab:hover { background: var(--dune); color: #fff; }
+
+  .month-content { display: none; animation: fadeIn .4s ease; }
+  .month-content.active { display: block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateX(10px)} to{opacity:1;transform:translateX(0)} }
+
+  .month-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  @media(max-width:600px){ .month-grid{grid-template-columns:1fr} }
+
+  .info-box {
+    border-radius: 1rem;
+    padding: 1.2rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .info-box h4 { font-size: .85rem; font-weight: 700; margin-bottom: .5rem; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+  .info-box p { font-size: .95rem; line-height: 1.7; font-weight: 500; }
+
+  .box-temp { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); border: 1px solid #FFCC80; }
+  .box-temp h4 { color: #E65100; }
+  .box-rain { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); border: 1px solid #90CAF9; }
+  .box-rain h4 { color: #0D47A1; }
+  .box-wind { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); border: 1px solid #A5D6A7; }
+  .box-wind h4 { color: #1B5E20; }
+  .box-alert { background: linear-gradient(135deg, #FCE4EC, #F8BBD0); border: 1px solid #F48FB1; }
+  .box-alert h4 { color: #880E4F; }
+
+  /* ── TEMP TABLE ── */
+  .table-wrap { overflow-x: auto; border-radius: 1rem; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .88rem; }
+  thead tr { background: var(--deep); color: #fff; }
+  th { padding: .8rem 1rem; font-weight: 700; font-size: .8rem; text-align: center; letter-spacing: .04em; }
+  th:first-child { text-align: right; }
+  td { padding: .7rem 1rem; border-bottom: 1px solid rgba(0,0,0,.05); text-align: center; }
+  td:first-child { text-align: right; font-weight: 700; color: var(--deep); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) { background: rgba(245,230,200,.3); }
+  tr:hover td { background: rgba(212,168,83,.12); }
+  .temp-high { color: var(--heat); font-weight: 800; }
+  .temp-low  { color: var(--sky);  font-weight: 800; }
+  .temp-mid  { color: var(--amber);font-weight: 700; }
+
+  /* ── RAIN BAR ── */
+  .rain-section { background: #fff; border-radius: 1.2rem; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+  .rain-row { display: flex; align-items: center; gap: 1rem; margin-bottom: .9rem; }
+  .rain-city { width: 100px; font-weight: 700; font-size: .9rem; color: var(--deep); flex-shrink: 0; }
+  .rain-bars { flex: 1; display: flex; gap: .4rem; align-items: center; }
+  .bar-wrap { flex: 1; height: 22px; background: #f0f0f0; border-radius: 4px; overflow: hidden; position: relative; }
+  .bar { height: 100%; border-radius: 4px; transition: width 1s cubic-bezier(.25,.46,.45,.94); display: flex; align-items: center; justify-content: flex-end; padding-left: 6px; }
+  .bar-apr { background: linear-gradient(90deg, #42A5F5, #1976D2); }
+  .bar-may { background: linear-gradient(90deg, #66BB6A, #388E3C); }
+  .bar-jun { background: linear-gradient(90deg, #FFA726, #F57C00); }
+  .bar-val { font-size: .7rem; font-weight: 800; color: rgba(255,255,255,.95); white-space: nowrap; padding: 0 4px; }
+  .rain-legend { display: flex; gap: 1.2rem; margin-bottom: 1rem; flex-wrap: wrap; }
+  .leg-item { display: flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 600; color: var(--muted); }
+  .leg-dot { width: 14px; height: 14px; border-radius: 3px; }
+
+  /* ── ALERT BOX ── */
+  .alert-strip {
+    background: linear-gradient(135deg, #FF6F00, #E53935);
+    color: #fff;
+    border-radius: 1.2rem;
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    box-shadow: 0 6px 24px rgba(213,79,43,.35);
+    animation: fadeUp .6s ease both;
+  }
+  .alert-icon { font-size: 2.8rem; line-height: 1; }
+  .alert-strip h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: .6rem; }
+  .alert-strip ul { padding-right: 1.2rem; }
+  .alert-strip li { font-size: .9rem; line-height: 1.8; opacity: .95; }
+
+  /* ── INDICATORS ── */
+  .indicator-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .ind-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.2rem;
+    box-shadow: 0 3px 14px rgba(0,0,0,.07);
+    text-align: center;
+  }
+  .ind-name { font-weight: 800; font-size: .95rem; color: var(--deep); margin-bottom: .4rem; }
+  .ind-status {
+    display: inline-block;
+    padding: .3rem .9rem;
+    border-radius: 2rem;
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+  }
+  .neutral { background: #E0F2F1; color: #004D40; }
+  .positive { background: #FFF3E0; color: #E65100; }
+  .ind-desc { font-size: .8rem; color: var(--muted); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    color: rgba(255,255,255,.6);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: .82rem;
+    margin-top: 3rem;
+  }
+  footer strong { color: var(--dune); }
+
+  /* ── DIVIDER ── */
+  .wave-divider { width: 100%; overflow: hidden; line-height: 0; }
+  .wave-divider svg { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:700px){
+    .hero h1 { font-size: 1.5rem; }
+    .months-strip { gap: .5rem; }
+    .month-chip { font-size: .82rem; padding: .35rem .9rem; }
+    .summary-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width:440px){
+    .summary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="ncm-badge">المركز الوطني للأرصاد — المملكة العربية السعودية</div>
+  <h1>التوقعات المناخية على<br><span>المملكة العربية السعودية</span></h1>
+  <p class="hero-sub">تقرير الأشهر الثلاثة · إصدار مارس 2026</p>
+  <div class="months-strip">
+    <div class="month-chip">أبريل 2026</div>
+    <div class="month-chip">مايو 2026</div>
+    <div class="month-chip">يونيو 2026</div>
+  </div>
+</header>
+
+<div class="wave-divider">
+  <svg viewBox="0 0 1200 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="40">
+    <path d="M0,60 C300,0 900,60 1200,20 L1200,60 Z" fill="#F0E0B6"/>
+  </svg>
+</div>
+
+<!-- ═══ BODY ═══ -->
+<main class="container">
+
+  <!-- ── SUMMARY ── -->
+  <section class="section">
+    <h2 class="section-title">📋 أبرز توقعات الفترة</h2>
+    <div class="summary-grid">
+
+      <div class="card" style="animation-delay:.0s">
+        <div class="card-accent" style="background:var(--heat)"></div>
+        <div class="card-icon">🌡️</div>
+        <div class="card-label">درجات الحرارة</div>
+        <div class="card-value temp-high">أعلى من المعدل</div>
+        <div class="card-desc">ارتفاع يصل إلى <strong>1.0°م</strong> في الشمال والوسط، باحتمالية تصل إلى <strong>80%</strong> في يونيو</div>
+      </div>
+
+      <div class="card" style="animation-delay:.1s">
+        <div class="card-accent" style="background:var(--rain)"></div>
+        <div class="card-icon">🌧️</div>
+        <div class="card-label">هطول الأمطار</div>
+        <div class="card-value" style="color:var(--sky)">أعلى من المعدل</div>
+        <div class="card-desc">كميات غزيرة على جازان وعسير والباحة، والمناطق الجنوبية الغربية خلال الفترة كاملة</div>
+      </div>
+
+      <div class="card" style="animation-delay:.2s">
+        <div class="card-accent" style="background:var(--green)"></div>
+        <div class="card-icon">💨</div>
+        <div class="card-label">الرياح</div>
+        <div class="card-value" style="color:var(--green)">حول المعدل</div>
+        <div class="card-desc">سرعات حول 0.6 م/ث فوق المعدل في أبريل ومايو، وترتفع إلى 0.9 م/ث في يونيو</div>
+      </div>
+
+      <div class="card" style="animation-delay:.3s">
+        <div class="card-accent" style="background:var(--amber)"></div>
+        <div class="card-icon">⚡</div>
+        <div class="card-label">تحذير خاص</div>
+        <div class="card-value" style="color:var(--amber)">هطولات استثنائية</div>
+        <div class="card-desc">أمطار غزيرة إلى شديدة على جازان وعسير في أبريل ومايو مع إمكانية حالات غير اعتيادية</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── ALERT ── -->
+  <section class="section" style="padding-top:0">
+    <div class="alert-strip">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <h3>تنبيهات هامة من المركز الوطني للأرصاد</h3>
+        <ul>
+          <li>توقعات بحالات مطرية واسعة النطاق في أبريل تشمل: شمال وشرق تبوك، شرق وجنوب المدينة، مكة المكرمة، عسير، الجوف، القصيم، الحدود الشمالية، الرياض، ونجران — وصف الهطول: <strong>غزير إلى شديد الغزارة</strong></li>
+          <li>في مايو: أمطار أعلى من المعدل على جازان وعسير والباحة وجنوب غرب مكة وغرب نجران، وصف الهطول: <strong>غزير جداً إلى شديد الغزارة</strong></li>
+          <li>الحالات المطرية الغير اعتيادية لا تظهر في نماذج المناخ — ترقبوا التوقعات القصيرة المدى لمزيد من الدقة</li>
+          <li>يُحدَّث هذا التقرير <strong>شهرياً</strong> على الموقع الرسمي للمركز الوطني للأرصاد</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MONTHLY DETAIL ── -->
+  <section class="section">
+    <h2 class="section-title">📅 التفاصيل الشهرية</h2>
+
+    <div class="month-tabs">
+      <button class="tab active" onclick="showMonth('apr',this)">أبريل</button>
+      <button class="tab" onclick="showMonth('may',this)">مايو</button>
+      <button class="tab" onclick="showMonth('jun',this)">يونيو</button>
+    </div>
+
+    <!-- April -->
+    <div id="apr" class="month-content active">
+      <div class="month-grid">
+        <div class="info-box box-temp">
+          <h4>🌡️ درجات الحرارة</h4>
+          <p>ارتفاع يصل إلى <strong>1.0°م</strong> في شمال شرق المملكة وشمال تبوك وجنوب وغرب الجوف بنسبة احتمالية <strong>55%</strong>. انخفاض محتمل بمقدار <strong>0.6°م</strong> في جنوب مكة وجازان وغرب الرياض بنسبة <strong>50%</strong>.</p>
+        </div>
+        <div class="info-box box-rain">
+          <h4>🌧️ الأمطار</h4>
+          <p>كميات أعلى من المعدل على معظم مناطق المملكة بنسبة احتمالية بين <strong>40% - 60%</strong>. ترتفع النسبة إلى <strong>65% - 75%</strong> على جنوب مكة ووسط وغرب عسير والباحة وجازان والشريط الساحلي الجنوبي الغربي.</p>
+        </div>
+        <div class="info-box box-wind">
+          <h4>💨 الرياح</h4>
+          <p>زيادة في سرعة الرياح عند مستوى 850 هكتوباسكال على أجزاء من شمال وغرب وجنوب المملكة. أعلى زيادة عن المعدل: <strong>0.6 م/ث</strong> مع اتجاهات متفاوتة.</p>
+        </div>
+        <div class="info-box box-alert">
+          <h4>⚡ حالة تنبيه</h4>
+          <p>هطولات غير اعتيادية محتملة على <strong>جازان وعسير</strong>. توقع حالات مطرية واسعة النطاق تغطي معظم مناطق المملكة. الهطول من <strong>غزير إلى شديد الغزارة</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- May -->
+    <div id="may" class="month-content">
+      <div class="month-grid">
+        <div class="info-box box-temp">
+          <h4>🌡️ درجات الحرارة</h4>
+          <p>ارتفاع متفاوت على جميع مناطق المملكة. أقصى ارتفاع <strong>0.8°م</strong> على الحدود الشمالية والجوف وتبوك وشرق وشمال حائل بنسبة احتمالية <strong>70%</strong>.</p>
+        </div>
+        <div class="info-box box-rain">
+          <h4>🌧️ الأمطار</h4>
+          <p>أمطار أعلى من المعدل على <strong>غرب عسير، جازان، غرب الباحة، وجنوب غرب مكة</strong> بنسبة احتمالية <strong>55%</strong>. باقي مناطق المملكة حول المعدل الطبيعي.</p>
+        </div>
+        <div class="info-box box-wind">
+          <h4>💨 الرياح</h4>
+          <p>زيادة في سرعة الرياح على أجزاء من شمال ووسط المملكة. أعلى زيادة عن المعدل <strong>0.6 م/ث</strong> مع اتجاهات متفاوتة.</p>
+        </div>
+        <div class="info-box box-alert">
+          <h4>⚡ حالة تنبيه</h4>
+          <p>أمطار أعلى من المعدل على جازان وعسير والباحة. شدة الهطول من <strong>غزيرة جداً إلى شديدة الغزارة</strong>. لا تغييرات ملحوظة في خرائط التوزيع المطري لبقية المناطق.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- June -->
+    <div id="jun" class="month-content">
+      <div class="month-grid">
+        <div class="info-box box-temp">
+          <h4>🌡️ درجات الحرارة</h4>
+          <p>أقصى ارتفاع <strong>1.0°م</strong> على القصيم، حائل، شمال المنطقة الشرقية، شمال وأجزاء من غرب الرياض، شمال تبوك، والحدود الشمالية بنسبة احتمالية <strong>80%</strong>.</p>
+        </div>
+        <div class="info-box box-rain">
+          <h4>🌧️ الأمطار</h4>
+          <p>فرصة هطول أعلى من المعدل على <strong>جازان، غرب عسير، غرب الباحة، وجنوب غرب مكة</strong> بنسبة احتمالية <strong>50%</strong>. شدة الهطول من <strong>خفيفة إلى متوسطة</strong>.</p>
+        </div>
+        <div class="info-box box-wind">
+          <h4>💨 الرياح</h4>
+          <p>زيادة في السرعة على جميع أنحاء المملكة ما عدا الأجزاء الشمالية الغربية والغربية. أعلى زيادة <strong>0.9 م/ث</strong> بالاتجاه الجنوبي. باقي المناطق 0.6 م/ث.</p>
+        </div>
+        <div class="info-box box-alert">
+          <h4>⚡ تنبيه الحرارة</h4>
+          <p>يونيو يُسجّل أعلى درجات الحرارة المتوسطة في الفترة. تاريخياً: أعلى درجة حرارة مسجلة في يونيو <strong>52°م</strong> بمحطة جدة عام 2010م.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TEMPERATURE TABLE ── -->
+  <section class="section">
+    <h2 class="section-title">🌡️ جدول متوسط درجات الحرارة (°م) — المحطات الرئيسية</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>المحطة</th>
+            <th>متوسط أبريل</th>
+            <th>متوسط مايو</th>
+            <th>متوسط يونيو</th>
+            <th>عظمى يونيو</th>
+            <th>صغرى أبريل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>الرياض</td><td class="temp-mid">26.5°</td><td class="temp-mid">32.2°</td><td class="temp-high">35.2°</td><td class="temp-high">42.8°</td><td class="temp-low">19.1°</td></tr>
+          <tr><td>جدة</td><td class="temp-mid">28.3°</td><td class="temp-mid">30.7°</td><td class="temp-mid">31.8°</td><td class="temp-high">38.3°</td><td class="temp-low">22.8°</td></tr>
+          <tr><td>مكة المكرمة</td><td class="temp-mid">31.2°</td><td class="temp-high">34.6°</td><td class="temp-high">36.2°</td><td class="temp-high">44.0°</td><td class="temp-low">24.9°</td></tr>
+          <tr><td>المدينة المنورة</td><td class="temp-mid">28.9°</td><td class="temp-mid">33.3°</td><td class="temp-high">36.6°</td><td class="temp-high">43.0°</td><td class="temp-low">21.7°</td></tr>
+          <tr><td>الاحساء</td><td class="temp-mid">27.5°</td><td class="temp-high">33.4°</td><td class="temp-high">36.6°</td><td class="temp-high">45.0°</td><td class="temp-low">20.0°</td></tr>
+          <tr><td>أبها</td><td class="temp-low">19.3°</td><td class="temp-low">21.8°</td><td class="temp-low">24.0°</td><td class="temp-mid">31.4°</td><td class="temp-low">13.5°</td></tr>
+          <tr><td>تبوك</td><td class="temp-low">22.7°</td><td class="temp-mid">27.1°</td><td class="temp-mid">30.4°</td><td class="temp-mid">38.0°</td><td class="temp-low">14.8°</td></tr>
+          <tr><td>القصيم</td><td class="temp-mid">25.6°</td><td class="temp-mid">31.4°</td><td class="temp-high">34.8°</td><td class="temp-high">42.9°</td><td class="temp-low">18.0°</td></tr>
+          <tr><td>الجوف</td><td class="temp-mid">22.6°</td><td class="temp-mid">27.9°</td><td class="temp-mid">31.7°</td><td class="temp-high">38.8°</td><td class="temp-low">15.4°</td></tr>
+          <tr><td>نجران</td><td class="temp-mid">27.0°</td><td class="temp-mid">30.0°</td><td class="temp-mid">31.9°</td><td class="temp-high">39.4°</td><td class="temp-low">19.0°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:.78rem;color:var(--muted);margin-top:.6rem;text-align:center">المعدلات مبنية على الفترة المرجعية 1991–2020م · المصدر: المركز الوطني للأرصاد (NCM)</p>
+  </section>
+
+  <!-- ── RAINFALL BARS ── -->
+  <section class="section">
+    <h2 class="section-title">🌧️ معدلات هطول الأمطار (ملم) — المحطات الرئيسية</h2>
+    <div class="rain-section">
+      <div class="rain-legend">
+        <span class="leg-item"><span class="leg-dot" style="background:#1976D2"></span>أبريل</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#388E3C"></span>مايو</span>
+        <span class="leg-item"><span class="leg-dot" style="background:#F57C00"></span>يونيو</span>
+      </div>
+
+      <!-- max reference = 39mm (أبها أبريل) for scale -->
+      <div id="rain-bars"></div>
+    </div>
+  </section>
+
+  <!-- ── CLIMATE INDICATORS ── -->
+  <section class="section">
+    <h2 class="section-title">🌐 مؤشرات المناخ واسعة النطاق (أبريل–يونيو 2026)</h2>
+    <div class="indicator-grid">
+
+      <div class="ind-card">
+        <div class="ind-name">مؤشر النينو–التذبذب الجنوبي<br><small style="font-weight:500;color:var(--muted)">ENSO · Niño 3.4</small></div>
+        <span class="ind-status neutral">محايد → إيجابي</span>
+        <div class="ind-desc">مرحلة محايدة في أبريل، تتحول إلى مرحلة إيجابية (النينو) خلال مايو–يونيو. تأثير محدود على مناخ المملكة.</div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-name">مؤشر المحيط الهندي ثنائي القطب<br><small style="font-weight:500;color:var(--muted)">IOD</small></div>
+        <span class="ind-status neutral">محايد</span>
+        <div class="ind-desc">تواجد في المرحلة المحايدة طوال الأشهر الثلاثة. تأثيره على مناخ المملكة في إطاره الطبيعي.</div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-name">مؤشر شمال الأطلسي الاستوائي<br><small style="font-weight:500;color:var(--muted)">TNA</small></div>
+        <span class="ind-status neutral">محايد</span>
+        <div class="ind-desc">مستقر في الحالة المحايدة خلال الفترة كاملة. تأثيره على مناخ المملكة محدود جداً.</div>
+      </div>
+
+      <div class="ind-card">
+        <div class="ind-name">مؤشر جنوب الأطلسي الاستوائي<br><small style="font-weight:500;color:var(--muted)">TSA</small></div>
+        <span class="ind-status neutral">محايد</span>
+        <div class="ind-desc">تأثيره على الحزام المداري ضمن النمط الطبيعي. لا يوجد انحراف ملحوظ خلال الفترة.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── RECORDS ── -->
+  <section class="section">
+    <h2 class="section-title">🏆 أرقام قياسية تاريخية (1985–2025)</h2>
+    <div class="summary-grid">
+
+      <div class="card">
+        <div class="card-icon">🌡️🔺</div>
+        <div class="card-label">أعلى حرارة — أبريل</div>
+        <div class="card-value temp-high">47.6°م</div>
+        <div class="card-desc">محطة الدمام · عام 2025</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌡️🔺</div>
+        <div class="card-label">أعلى حرارة — مايو</div>
+        <div class="card-value temp-high">49.4°م</div>
+        <div class="card-desc">محطة مكة المكرمة · عام 1988</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌡️🔺</div>
+        <div class="card-label">أعلى حرارة — يونيو</div>
+        <div class="card-value temp-high">52.0°م</div>
+        <div class="card-desc">محطة جدة · عام 2010</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌧️💧</div>
+        <div class="card-label">أعلى هطول — أبريل</div>
+        <div class="card-value" style="color:var(--sky)">168.8 ملم</div>
+        <div class="card-desc">محطة الطائف · عام 1994</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌧️💧</div>
+        <div class="card-label">أعلى هطول — مايو</div>
+        <div class="card-value" style="color:var(--sky)">96.1 ملم</div>
+        <div class="card-desc">محطة بيشة · عام 2013</div>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌡️🔻</div>
+        <div class="card-label">أدنى حرارة — أبريل</div>
+        <div class="card-value temp-low">-1.0°م</div>
+        <div class="card-desc">محطة طريف · عام 1997</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>المركز الوطني للأرصاد — المملكة العربية السعودية</strong><br>
+  إدارة التقارير والدراسات المناخية · الإدارة العامة للبحث والتطوير والابتكار<br>
+  www.ncm.gov.sa · الفترة المرجعية: 1991–2020م · البيانات التاريخية: 1985–2025م<br>
+  <span style="opacity:.5;font-size:.75rem">تجدر الإشارة إلى أن الحالات المناخية المتطرفة لا تظهر في مخرجات نماذج التنبؤات المناخية</span>
+</footer>
+
+<script>
+// Tab switching
+function showMonth(id, el) {
+  document.querySelectorAll('.month-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+
+// Rain bars
+const rainData = [
+  { city: 'أبها',       apr: 39.0, may: 26.1, jun: 8.4  },
+  { city: 'الطائف',     apr: 34.1, may: 34.8, jun: 3.8  },
+  { city: 'خميس مشيط', apr: 35.7, may: 34.4, jun: 10.4 },
+  { city: 'الباحة',     apr: 30.4, may: 25.6, jun: 4.6  },
+  { city: 'بيشة',       apr: 30.2, may: 11.9, jun: 2.7  },
+  { city: 'مكة المكرمة',apr: 8.3,  may: 3.9,  jun: 1.5  },
+  { city: 'الرياض',     apr: 23.7, may: 5.7,  jun: 0.0  },
+  { city: 'القصيم',     apr: 23.3, may: 7.2,  jun: 0.0  },
+  { city: 'نجران',      apr: 20.1, may: 10.5, jun: 3.0  },
+  { city: 'جازان',      apr: 11.1, may: 9.0,  jun: 1.6  },
+];
+
+const MAX = 45; // scale max mm
+const container = document.getElementById('rain-bars');
+
+rainData.forEach(d => {
+  const row = document.createElement('div');
+  row.className = 'rain-row';
+  row.innerHTML = `
+    <div class="rain-city">${d.city}</div>
+    <div class="rain-bars">
+      <div class="bar-wrap" title="أبريل: ${d.apr}ملم">
+        <div class="bar bar-apr" style="width:0%" data-target="${Math.min(d.apr/MAX*100,100).toFixed(1)}">
+          ${d.apr > 3 ? `<span class="bar-val">${d.apr}</span>` : ''}
+        </div>
+      </div>
+      <div class="bar-wrap" title="مايو: ${d.may}ملم">
+        <div class="bar bar-may" style="width:0%" data-target="${Math.min(d.may/MAX*100,100).toFixed(1)}">
+          ${d.may > 3 ? `<span class="bar-val">${d.may}</span>` : ''}
+        </div>
+      </div>
+      <div class="bar-wrap" title="يونيو: ${d.jun}ملم">
+        <div class="bar bar-jun" style="width:0%" data-target="${Math.min(d.jun/MAX*100,100).toFixed(1)}">
+          ${d.jun > 3 ? `<span class="bar-val">${d.jun}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+  container.appendChild(row);
+});
+
+// Animate bars on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar').forEach(b => {
+        b.style.width = b.dataset.target + '%';
+      });
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.rain-row').forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
